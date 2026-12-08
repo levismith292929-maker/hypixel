@@ -4,10 +4,9 @@ plugins {
 
 version = project.mod_version
 group = project.maven_group
-
 base { archivesName = project.archives_base_name }
 
-repositories { maven { url = 'https://maven.fabricmc.net/' }; mavenCentral() }
+repositories { mavenCentral() }
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
@@ -21,4 +20,7 @@ processResources {
     filesMatching('fabric.mod.json') { expand 'version': project.version }
 }
 
-java { toolchain { languageVersion = JavaLanguageVersion.of(21) }; withSourcesJar() }
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(21) }
+    withSourcesJar()
+}
