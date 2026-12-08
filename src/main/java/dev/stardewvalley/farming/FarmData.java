@@ -6,7 +6,7 @@ import net.minecraft.block.Blocks;
 import net.minecraft.block.CropBlock;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.world.ClientWorld;
-import net.minecraft.core.BlockPos;
+import net.minecraft.util.math.BlockPos;
 import java.io.Reader;
 import java.io.Writer;
 import java.nio.file.Files;
