@@ -2,7 +2,10 @@ package dev.stardewvalley.farming;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import net.minecraft.client.Minecraft;
+import net.minecraft.block.Blocks;
+import net.minecraft.block.CropBlock;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.world.ClientWorld;
 import net.minecraft.core.BlockPos;
 import java.io.Reader;
 import java.io.Writer;
@@ -30,13 +33,26 @@ public final class FarmData {
     public void water(BlockPos pos) { CropPlot plot = get(pos); if (plot != null) plot.water(); }
     public void harvest(BlockPos pos) { CropPlot plot = get(pos); if (plot != null) plot.harvest(); }
 
-    public void tick(long worldTime) {
-        long day = worldTime / 24000L;
+    public void tick(ClientWorld world) {
+        long day = world.getTime() / 24000L;
         if (lastDay == Long.MIN_VALUE) lastDay = day;
         if (day > lastDay) {
             for (CropPlot plot : plots.values()) plot.processDay(day);
             lastDay = day;
             save();
+        }
+        for (CropPlot plot : plots.values()) {
+            BlockPos cropPos = plot.position().up();
+            if (plot.isHarvested()) {
+                if (!world.getBlockState(cropPos).isAir()) world.setBlockState(cropPos, Blocks.AIR.getDefaultState());
+                continue;
+            }
+            if (world.getBlockState(cropPos).isOf(Blocks.WHEAT)) {
+                int age = plot.isMature() ? CropBlock.MAX_AGE : Math.min(CropBlock.MAX_AGE,
+                        Math.round(plot.growthProgress() * CropBlock.MAX_AGE));
+                var desired = Blocks.WHEAT.getDefaultState().with(CropBlock.AGE, age);
+                if (!world.getBlockState(cropPos).equals(desired)) world.setBlockState(cropPos, desired);
+            }
         }
     }
 
@@ -73,7 +89,7 @@ public final class FarmData {
     }
 
     private static Path savePath() {
-        return Minecraft.getInstance().gameDirectory.toPath().resolve("config/stardewvalley/farm.json");
+        return MinecraftClient.getInstance().runDirectory.toPath().resolve("config/stardewvalley/farm.json");
     }
     private static String key(BlockPos pos) { return pos.getX() + "," + pos.getY() + "," + pos.getZ(); }
 
@@ -90,7 +106,7 @@ public final class FarmData {
         SavedPlot(CropPlot plot) {
             x = plot.position().getX(); y = plot.position().getY(); z = plot.position().getZ();
             growthDays = plot.growthDays(); crop = plot.crop().name();
-            plantedDay = 0; lastProcessedDay = 0;
+            plantedDay = plot.lastProcessedDay(); lastProcessedDay = plot.lastProcessedDay();
             watered = plot.isWateredToday(); harvested = plot.isHarvested();
         }
     }
