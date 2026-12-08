@@ -19,6 +19,7 @@ public final class CropPlot {
     public BlockPos position() { return position; }
     public CropType crop() { return crop; }
     public int growthDays() { return growthDays; }
+    public long lastProcessedDay() { return lastProcessedDay; }
     public boolean isWateredToday() { return wateredToday; }
     public boolean isHarvested() { return harvested; }
     public boolean isMature() { return !harvested && growthDays >= crop.growthDays(); }
