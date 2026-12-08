@@ -25,10 +25,12 @@ public final class FarmItems {
     public static final Item GOLD_HOE = register("gold_hoe");
     public static final Item IRIDIUM_HOE = register("iridium_hoe");
     public static final Map<CropType, Item> SPRING_SEEDS = new EnumMap<>(CropType.class);
+    public static final Map<CropType, Item> SPRING_PRODUCE = new EnumMap<>(CropType.class);
 
     static {
         for (CropType crop : CropType.values()) {
             SPRING_SEEDS.put(crop, register(crop.name().toLowerCase() + "_seeds"));
+            SPRING_PRODUCE.put(crop, register(crop.name().toLowerCase() + "_produce"));
         }
     }
 
@@ -52,6 +54,7 @@ public final class FarmItems {
             entries.add(IRIDIUM_WATERING_CAN);
         });
         ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(entries ->
-                SPRING_SEEDS.values().forEach(entries::add));
+                SPRING_SEEDS.values().forEach(entries::add);
+                SPRING_PRODUCE.values().forEach(entries::add));
     }
 }
