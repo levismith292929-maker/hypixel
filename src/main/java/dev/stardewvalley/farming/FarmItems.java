@@ -13,6 +13,7 @@ import java.util.Map;
 
 public final class FarmItems {
     private FarmItems() {}
+
     public static final Item WOODEN_WATERING_CAN = register("wooden_watering_can");
     public static final Item COPPER_WATERING_CAN = register("copper_watering_can");
     public static final Item IRON_WATERING_CAN = register("iron_watering_can");
@@ -26,7 +27,9 @@ public final class FarmItems {
     public static final Map<CropType, Item> SPRING_SEEDS = new EnumMap<>(CropType.class);
 
     static {
-        for (CropType crop : CropType.values()) SPRING_SEEDS.put(crop, register(crop.name().toLowerCase() + "_seeds"));
+        for (CropType crop : CropType.values()) {
+            SPRING_SEEDS.put(crop, register(crop.name().toLowerCase() + "_seeds"));
+        }
     }
 
     private static Item register(String path) {
@@ -35,5 +38,20 @@ public final class FarmItems {
         return Registry.register(Registries.ITEM, id, new Item(new Item.Settings().registryKey(key)));
     }
 
-    public static void initialize() {\n        ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(entries -> {\n            entries.add(WOODEN_HOE); entries.add(COPPER_HOE); entries.add(STEEL_HOE); entries.add(GOLD_HOE); entries.add(IRIDIUM_HOE);\n            entries.add(WOODEN_WATERING_CAN); entries.add(COPPER_WATERING_CAN); entries.add(IRON_WATERING_CAN);\n            entries.add(GOLD_WATERING_CAN); entries.add(IRIDIUM_WATERING_CAN);\n        });\n        ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(entries -> SPRING_SEEDS.values().forEach(entries::add));\n    }
+    public static void initialize() {
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(entries -> {
+            entries.add(WOODEN_HOE);
+            entries.add(COPPER_HOE);
+            entries.add(STEEL_HOE);
+            entries.add(GOLD_HOE);
+            entries.add(IRIDIUM_HOE);
+            entries.add(WOODEN_WATERING_CAN);
+            entries.add(COPPER_WATERING_CAN);
+            entries.add(IRON_WATERING_CAN);
+            entries.add(GOLD_WATERING_CAN);
+            entries.add(IRIDIUM_WATERING_CAN);
+        });
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(entries ->
+                SPRING_SEEDS.values().forEach(entries::add));
+    }
 }
