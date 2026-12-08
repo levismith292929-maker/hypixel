@@ -1,0 +1,95 @@
+{
+  "textures": {
+    "plant": "stardewvalley:block/spring_crops_atlas"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": 45,
+        "rescale": true
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12.307692307692308,
+            14,
+            13.538461538461538,
+            16
+          ],
+          "texture": "#plant",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            12.307692307692308,
+            14,
+            13.538461538461538,
+            16
+          ],
+          "texture": "#plant",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "rotation": {
+        "origin": [
+          8,
+          8,
+          8
+        ],
+        "axis": "y",
+        "angle": -45,
+        "rescale": true
+      },
+      "faces": {
+        "north": {
+          "uv": [
+            12.307692307692308,
+            14,
+            13.538461538461538,
+            16
+          ],
+          "texture": "#plant",
+          "tintindex": 0
+        },
+        "south": {
+          "uv": [
+            12.307692307692308,
+            14,
+            13.538461538461538,
+            16
+          ],
+          "texture": "#plant",
+          "tintindex": 0
+        }
+      }
+    }
+  ]
+}

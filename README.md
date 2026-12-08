@@ -2,23 +2,22 @@
 
 A client-side Stardew-inspired farming simulation for Minecraft 1.21.11.
 
-## Spring farming milestone
+## Spring farming milestone (0.4.0)
 
-- 13 Spring crop types: Parsnip, Green Bean, Cauliflower, Potato, Kale, Garlic, Rhubarb, Strawberry, Tulip, Blue Jazz, Coffee Bean, Rice Shoot, and Carrot.
-- Seed packets and harvest produce for every Spring crop.
-- Five hoe tiers: Wooden, Copper, Steel, Gold, and Iridium.
-- Five watering-can tiers: Wooden, Copper, Iron, Gold, and Iridium.
-- Tool upgrades expand the worked/watered area.
-- Plant seeds on tilled farmland, water planted crops, grow crops over in-game days, and harvest mature crops.
-- Regrowing crops stay planted after harvest.
+- 13 Spring crops, each registered as its own crop block.
+- Eight crop-specific growth-stage textures per crop (104 plant stage appearances).
+- Crops render as crossed plant geometry in the Minecraft world, not as the same vanilla wheat plant.
+- Normal Minecraft farmland and water are retained.
+- Five hoe tiers and five watering-can tiers with expanding work areas.
+- 13 seed packet and harvest item types.
+- Watered in-game days advance crop growth; regrowing crops remain planted after harvest.
 - Farm plots persist locally in `.minecraft/config/stardewvalley/farm.json`.
-- Items are available in the Creative inventory under Tools and Natural.
 
 ## Controls
 
 1. Use a hoe on dirt or grass to till it.
-2. Use a Spring seed packet on the tilled farmland to plant it.
-3. Use a watering can on the planted plot to water it. Higher tiers affect larger areas in front of you.
+2. Use a Spring seed packet on tilled farmland to plant it.
+3. Use a watering can on planted farmland to water it.
 4. Wait for watered days to advance crop growth.
 5. Right-click a mature crop with an empty hand to harvest it.
 
@@ -30,4 +29,4 @@ A client-side Stardew-inspired farming simulation for Minecraft 1.21.11.
 - Java 21+
 - Client-side only; no Polymer
 
-This is a client-side farming prototype milestone. Because it does not install server-side code, multiplayer servers remain authoritative over world blocks and may reject local farming-world changes. The local farm save is stored on the client.
+This is a client-side farming prototype. Multiplayer servers remain authoritative over world blocks and may reject client-side world changes. The local farm save is stored on the client. Plant models use Minecraft's crossed-plane crop geometry rather than full volumetric meshes.
