@@ -1,6 +1,6 @@
 package dev.stardewvalley.farming;
 
-import net.minecraft.core.BlockPos;
+import net.minecraft.util.math.BlockPos;
 
 public final class CropPlot {
     private final BlockPos position;
