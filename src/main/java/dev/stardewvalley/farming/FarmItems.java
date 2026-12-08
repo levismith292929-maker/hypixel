@@ -53,8 +53,9 @@ public final class FarmItems {
             entries.add(GOLD_WATERING_CAN);
             entries.add(IRIDIUM_WATERING_CAN);
         });
-        ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(entries ->
-                SPRING_SEEDS.values().forEach(entries::add);
-                SPRING_PRODUCE.values().forEach(entries::add));
+        ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(entries -> {
+            SPRING_SEEDS.values().forEach(entries::add);
+            SPRING_PRODUCE.values().forEach(entries::add);
+        });
     }
 }
