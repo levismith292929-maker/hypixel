@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "stardewvalley",
+  "version": "${version}",
+  "name": "Stardew Valley",
+  "description": "A client-side Stardew-inspired farming and life simulation for Fabric.",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.stardewvalley.StardewValleyClient"] },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
