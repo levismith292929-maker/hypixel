@@ -11,7 +11,7 @@ public final class CropPlot {
     private boolean harvested;
 
     public CropPlot(BlockPos position, CropType crop, long plantedDay) {
-        this.position = position.immutable();
+        this.position = new BlockPos(position.getX(), position.getY(), position.getZ());
         this.crop = crop;
         this.lastProcessedDay = plantedDay;
     }
