@@ -1,6 +1,8 @@
 package dev.stardewvalley.farming;
 
+import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemGroups;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.registry.RegistryKey;
@@ -33,5 +35,5 @@ public final class FarmItems {
         return Registry.register(Registries.ITEM, id, new Item(new Item.Settings().registryKey(key)));
     }
 
-    public static void initialize() {}
+    public static void initialize() {\n        ItemGroupEvents.modifyEntriesEvent(ItemGroups.TOOLS).register(entries -> {\n            entries.add(WOODEN_HOE); entries.add(COPPER_HOE); entries.add(STEEL_HOE); entries.add(GOLD_HOE); entries.add(IRIDIUM_HOE);\n            entries.add(WOODEN_WATERING_CAN); entries.add(COPPER_WATERING_CAN); entries.add(IRON_WATERING_CAN);\n            entries.add(GOLD_WATERING_CAN); entries.add(IRIDIUM_WATERING_CAN);\n        });\n        ItemGroupEvents.modifyEntriesEvent(ItemGroups.NATURAL).register(entries -> SPRING_SEEDS.values().forEach(entries::add));\n    }
 }
