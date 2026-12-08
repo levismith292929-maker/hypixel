@@ -54,6 +54,8 @@ public final class FarmInteraction {
 
             if (existing != null && existing.isMature() && held.isEmpty()) {
                 existing.harvest();
+                ItemStack harvest = new ItemStack(FarmItems.SPRING_PRODUCE.get(existing.crop()));
+                if (!player.getInventory().insertStack(harvest)) player.dropItem(harvest, false);
                 if (!existing.isHarvested()) {
                     // Regrowing crops remain planted and return to an early growth stage.
                     world.setBlockState(clicked.up(), Blocks.WHEAT.getDefaultState().with(CropBlock.AGE, 1));
