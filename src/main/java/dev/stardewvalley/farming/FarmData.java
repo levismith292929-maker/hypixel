@@ -2,12 +2,10 @@ package dev.stardewvalley.farming;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.google.gson.reflect.TypeToken;
-import net.minecraft.core.BlockPos;
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
 import java.io.Reader;
 import java.io.Writer;
-import java.lang.reflect.Type;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Collection;
@@ -16,7 +14,6 @@ import java.util.Map;
 
 public final class FarmData {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Type SAVE_TYPE = new TypeToken<Map<String, SavedPlot>>() {}.getType();
     private final Map<String, CropPlot> plots = new LinkedHashMap<>();
     private long lastDay = Long.MIN_VALUE;
 
@@ -48,13 +45,14 @@ public final class FarmData {
         Path file = savePath();
         if (!Files.exists(file)) return data;
         try (Reader reader = Files.newBufferedReader(file)) {
-            Map<String, SavedPlot> saved = GSON.fromJson(reader, SAVE_TYPE);
-            if (saved != null) saved.forEach((key, value) -> {
-                CropPlot plot = new CropPlot(new BlockPos(value.x, value.y, value.z),
-                        CropType.fromName(value.crop), value.plantedDay);
-                for (int i = 0; i < value.growthDays; i++) plot.water();
-                data.plots.put(key, plot);
-            });
+            SaveFile saved = GSON.fromJson(reader, SaveFile.class);
+            if (saved == null || saved.plots == null) return data;
+            data.lastDay = saved.lastDay;
+            for (SavedPlot p : saved.plots) {
+                CropPlot plot = new CropPlot(new BlockPos(p.x, p.y, p.z), CropType.fromName(p.crop), p.plantedDay);
+                plot.restore(p.growthDays, p.watered, p.harvested, p.lastProcessedDay);
+                data.plots.put(key(plot.position()), plot);
+            }
         } catch (Exception e) {
             System.err.println("[Stardew Valley] Could not load farm save: " + e.getMessage());
         }
@@ -65,8 +63,9 @@ public final class FarmData {
         Path file = savePath();
         try {
             Files.createDirectories(file.getParent());
-            Map<String, SavedPlot> saved = new LinkedHashMap<>();
-            plots.forEach((key, plot) -> saved.put(key, new SavedPlot(plot)));
+            SaveFile saved = new SaveFile();
+            saved.lastDay = lastDay;
+            for (CropPlot plot : plots.values()) saved.plots.add(new SavedPlot(plot));
             try (Writer writer = Files.newBufferedWriter(file)) { GSON.toJson(saved, writer); }
         } catch (Exception e) {
             System.err.println("[Stardew Valley] Could not save farm data: " + e.getMessage());
@@ -78,14 +77,21 @@ public final class FarmData {
     }
     private static String key(BlockPos pos) { return pos.getX() + "," + pos.getY() + "," + pos.getZ(); }
 
+    private static final class SaveFile {
+        long lastDay;
+        java.util.List<SavedPlot> plots = new java.util.ArrayList<>();
+    }
     private static final class SavedPlot {
         int x, y, z, growthDays;
         String crop;
-        long plantedDay;
+        long plantedDay, lastProcessedDay;
+        boolean watered, harvested;
+        SavedPlot() {}
         SavedPlot(CropPlot plot) {
             x = plot.position().getX(); y = plot.position().getY(); z = plot.position().getZ();
-            growthDays = plot.growthDays(); crop = plot.crop().name(); plantedDay = 0;
+            growthDays = plot.growthDays(); crop = plot.crop().name();
+            plantedDay = 0; lastProcessedDay = 0;
+            watered = plot.isWateredToday(); harvested = plot.isHarvested();
         }
-        SavedPlot() {}
     }
 }
