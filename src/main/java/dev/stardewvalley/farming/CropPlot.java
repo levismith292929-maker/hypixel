@@ -21,6 +21,8 @@ public final class CropPlot {
     public int growthDays() { return growthDays; }
     public boolean isWateredToday() { return wateredToday; }
     public boolean isHarvested() { return harvested; }
+    public boolean isMature() { return !harvested && growthDays >= crop.growthDays(); }
+    public float growthProgress() { return Math.min(1.0f, (float) growthDays / crop.growthDays()); }
 
     public void water() { if (!harvested) wateredToday = true; }
 
@@ -31,6 +33,17 @@ public final class CropPlot {
         lastProcessedDay = day;
     }
 
-    public boolean isMature() { return !harvested && growthDays >= crop.growthDays(); }
-    public void harvest() { if (isMature()) harvested = true; }
+    public void harvest() {
+        if (isMature()) {
+            if (crop.regrows()) growthDays = Math.max(0, crop.growthDays() - 1);
+            else harvested = true;
+        }
+    }
+
+    public void restore(int daysGrown, boolean watered, boolean isHarvested, long processedDay) {
+        growthDays = Math.max(0, daysGrown);
+        wateredToday = watered;
+        harvested = isHarvested;
+        lastProcessedDay = processedDay;
+    }
 }
