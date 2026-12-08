@@ -20,7 +20,7 @@ public final class StardewValleyClient implements ClientModInitializer {
         FarmInteraction.register(farmData);
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.player == null || client.world == null) return;
-            farmData.tick(client.world.getTime());
+            farmData.tick(client.world);
         });
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             if (farmData != null) farmData.save();
